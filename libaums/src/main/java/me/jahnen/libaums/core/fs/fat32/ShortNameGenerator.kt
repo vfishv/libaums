@@ -117,7 +117,7 @@ internal object ShortNameGenerator {
      */
     fun generateShortName(lfnName: String,
                                         existingShortNames: Collection<ShortName>): ShortName {
-        var lfnName = lfnName.lowercase(Locale.ROOT).trim { it <= ' ' }
+        var lfnName = lfnName.uppercase(Locale.ROOT).trim { it <= ' ' }
 
         // remove leading periods
         var i = 0

@@ -52,7 +52,7 @@ internal class ShortName {
             val extension = CharArray(3)
 
             for (i in 0..7) {
-                name[i] = (data.get(i) and 0xFF.toByte()).toChar()
+                name[i] = (data.get(i).toInt() and 0xFF).toChar()
             }
 
             // if first byte is 0x05 it is actually 0xe5 (KANJI lead byte, see Fat32
@@ -63,7 +63,7 @@ internal class ShortName {
             }
 
             for (i in 0..2) {
-                extension[i] = (data.get(i + 8) and 0xFF.toByte()).toChar()
+                extension[i] = (data.get(i + 8).toInt() and 0xFF).toChar()
             }
 
             val strName = String(name).trim { it <= ' ' }
